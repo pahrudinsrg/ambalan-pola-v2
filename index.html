@@ -185,6 +185,15 @@ body .hdr .wm{width:220px;right:8px;top:50%;opacity:.34;transform:translateY(-50
 }
 @media screen and (max-width:640px){body .hdr .wm{width:170px;right:-24px;top:42%;opacity:.26}}
 @media screen{body .hdr .frame{background:none;border:0;box-shadow:none;padding:0;border-radius:0}.hdr .frame img{border-radius:0;background:none;object-fit:contain}}
+/* Desktop (lg) saja */
+@media screen and (min-width:1024px){
+#r>div>header,#r>div>nav,#r>div>main,.dash>.hero,.dash>.card,.dash>div:not(.flt):not(.aksi){width:100%;max-width:none;margin-left:0;margin-right:0;justify-self:stretch}
+#r>div>nav .flex-1{display:none}
+.dash{grid-template-columns:minmax(0,1fr) auto}
+.dash>*{grid-column:1/-1}
+.dash>.flt{grid-column:1;align-self:center;min-width:0}
+.dash>.aksi{grid-column:2;grid-template-columns:repeat(4,6.5rem);justify-content:end}
+}
 </style>
 </head>
 <body>
