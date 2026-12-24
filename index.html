@@ -189,12 +189,17 @@ body .hdr .wm{width:220px;right:8px;top:50%;opacity:.34;transform:translateY(-50
 @media screen and (min-width:1024px){
 #r>div{max-width:none;margin:0;padding:1.5rem 1.5rem 2rem 17.5rem}
 #r>div>main,#r>div>[role=alert]{max-width:72rem;margin-left:auto;margin-right:auto}
-body #r>div>header.hdr.hdr{position:fixed;left:0;top:0;width:16rem;height:17rem;margin:0;border-radius:0;box-shadow:none;padding:1.25rem 1rem!important;background:#B91C1C;z-index:30}
+body #r>div>header.hdr.hdr{position:fixed;left:0;top:0;width:16rem;height:11.5rem;margin:0;border-radius:0;box-shadow:none;padding:1.25rem 1rem!important;background:#B91C1C;z-index:30}
 .hdr::after{display:none}
-.hdr .hg{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.hdr .hg{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo id" "act act";align-items:center;gap:.75rem .6rem}
+.hdr .hg .frame{width:2.75rem;height:3rem;align-self:start;margin-top:3px}
+.hdr .hg .frame img{object-position:top}
+.hdr .hg .hid{align-self:start}
+.hdr .hg h1{font-size:1.05rem;line-height:1.25}
+.hdr .hid p{font-size:.75rem;line-height:1.35}
 .hdr .act{flex-direction:column;align-items:stretch;width:100%}
-body .hdr .wm{width:96px;right:-12px;top:.75rem;transform:none;opacity:.2}
-#r>div>nav{position:fixed;left:0;top:17rem;bottom:0;width:16rem;margin:0;flex-direction:column;align-items:stretch;gap:.25rem;overflow-y:auto;overflow-x:hidden;padding:.75rem;background:#B91C1C;border:0;border-top:1px solid rgba(255,255,255,.25);border-radius:0;z-index:30}
+body .hdr .wm{width:84px;right:-14px;top:auto;bottom:-10px;transform:none;opacity:.2}
+#r>div>nav{position:fixed;left:0;top:11.5rem;bottom:0;width:16rem;margin:0;flex-direction:column;align-items:stretch;gap:.25rem;overflow-y:auto;overflow-x:hidden;padding:.75rem;background:#B91C1C;border:0;border-top:1px solid rgba(255,255,255,.25);border-radius:0;z-index:30}
 #r>div>nav .flex-1{display:none}
 #r>div>nav .sep{width:auto;height:1px;margin:.5rem 0;background:rgba(255,255,255,.3)}
 #r>div>nav .tab{flex:none;margin:0;border:0;border-radius:10px;text-align:left;color:#fff;background:none;padding:.65rem .9rem}
@@ -203,10 +208,22 @@ body .hdr .wm{width:96px;right:-12px;top:.75rem;transform:none;opacity:.2}
 #r>div>nav .tab:focus-visible{outline-color:#FCD34D}
 .dash{grid-template-columns:repeat(12,minmax(0,1fr));align-content:start}
 .dash>*{grid-column:1/-1;min-width:0}
-.dash>.flt{grid-column:span 6;align-self:center}
-.dash>.aksi{grid-column:span 6;grid-template-columns:repeat(4,6rem);justify-content:end}
+.hero .aksi{grid-template-columns:repeat(4,minmax(0,6rem));gap:.5rem;margin-top:.9rem}
+.hero .flt select{min-height:36px;font-size:.875rem}
 .dash>.hero,.dash>.hero+.card{grid-column:span 6}
 .dash>.hero+.card>.grid{grid-template-columns:minmax(0,1fr)}
+}
+/* Hiasan sidebar (desktop saja) */
+@media screen and (min-width:1024px){
+body #r>div>header.hdr.hdr{background:linear-gradient(135deg,transparent 0 62%,rgba(255,255,255,.08) 62% 74%,transparent 74% 78%,rgba(255,255,255,.12) 78% 90%,transparent 90%),linear-gradient(180deg,#8F1414,#B91C1C)}
+#r>div>nav{border-top:6px solid #fff;background:radial-gradient(circle at 100% 100%,transparent 0 70px,rgba(255,255,255,.09) 71px 100px,transparent 101px 128px,rgba(255,255,255,.06) 129px 160px,transparent 161px),linear-gradient(180deg,#B91C1C,#7F1212)}
+#r>div>nav::before{content:"MENU UTAMA";flex:none;color:#FECACA;font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:.25rem .5rem .35rem}
+#r>div>nav::after{content:"Salam Pramuka";flex:none;margin-top:auto;text-align:center;color:#fff;font-weight:700;font-size:.85rem;padding:.75rem;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(69,10,10,.35)}
+#r>div>nav .tab{display:flex;align-items:center;gap:.7rem;justify-content:flex-start;min-height:48px;padding:.4rem .6rem}
+#r>div>nav .tab .ni{display:flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;margin:0;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff}
+#r>div>nav .tab .ni svg{width:18px;height:18px}
+#r>div>nav .tab.on{box-shadow:0 8px 16px -8px rgba(0,0,0,.55)}
+#r>div>nav .tab.on .ni{background:#B91C1C;color:#fff}
 }
 </style>
 </head>
@@ -318,6 +335,8 @@ ${L('Nomor Bukti / Kwitansi (opsional)','bukti',inp('bukti',{maxLength:40}))}
 function App(){
 const [awal]=useState(()=>gudang.muat()),[st,setSt]=useState(awal.status),
 [d,setD]=useState(()=>awal.data||{tx:awal.status==='kosong'?SAMPLE():[],org:awal.status==='kosong'?namaContoh(ORG):ORG,keg:awal.status==='kosong'?SAMPLE_KEG():[]}),{tx,org,keg=[]}=d,[d0]=useState(d);
+const MQ='screen and (min-width:1024px)',[lg,setLg]=useState(()=>matchMedia(MQ).matches);
+useEffect(()=>{const q=matchMedia(MQ),f=()=>setLg(q.matches);q.addEventListener('change',f);return()=>q.removeEventListener('change',f)},[]);
 const [tab,setTab]=useState('dash'),[ed,setEd]=useState(null),[fk,setFk]=useState(0),[to,setTo]=useState(null),[dl,setDl]=useState(null),[cf,setCf]=useState(null),
 [gagal,setGagal]=useState(false),[lap,setLap]=useState(null),[ask,setAsk]=useState(null),[jn,setJn]=useState('out'),[jr,setJr]=useState(''),[baru,setBaru]=useState(null),[lk,setLk]=useState(''),F0={m:'',j:'',k:'',s:'',q:''},kosong=(judul,teks,aksi)=>h`<div class="text-center py-8"><div class="text-3xl" aria-hidden="true">🗂️</div><div class="font-semibold mt-2">${judul}</div><p class="text-sm mu mt-1 mb-3">${teks}</p>${aksi}</div>`,[fl,setFl]=useState(F0),[rf,setRf]=useState({m:'',k:''}),
 [bk,setBk]=useState(()=>{try{return JSON.parse(localStorage.getItem(K+'-backup'))}catch(e){return null}});
@@ -374,12 +393,14 @@ ${arsip.length?h`<details class="mt-3"><summary class="text-sm font-bold cursor-
 const ringkasKeg=h`<div class="card pola-card min-w-0"><div class="flex justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setTab('keg')}>Kelola Kegiatan ›</button></div>
 ${aktif.length?h`<div class="grid sm:grid-cols-2 gap-3 mt-3">${[...aktif].sort((a,b)=>b.tgl.localeCompare(a.tgl)).slice(0,2).map(r=>{const x=ring(r);return h`<button key=${r.id} class="ruang block w-full text-left" onClick=${()=>setTab('keg')}><span class="flex justify-between items-start gap-2"><b class="min-w-0 line-clamp-2">${r.nama}</b><span class="text-xs mu shrink-0">${r.tgl?fd(r.tgl):''}</span></span><span class=${'block nominal text-lg font-extrabold '+(x.s<0?'go':'')}>${rp(x.s)}</span><span class="block nominal text-xs mu">Terpakai ${x.p}% dari ${r.target?'anggaran':'dana masuk'}</span><span class="wave mt-1" style=${{color:x.p>100?'#b45309':'#B91C1C'}}><i style=${{width:Math.min(x.p,100)+'%'}}></i><b></b></span></button>`})}</div>`:h`<p class="text-sm mu mt-3">Belum ada kegiatan aktif.</p>`}
 ${aktif.length>2?h`<p class="text-xs mu mt-2">${aktif.length-2} kegiatan lain ada di tab Kegiatan.</p>`:null}</div>`;
+const flt=h`<div class="flt"><select class="inp" style=${{width:'auto',background:'#fff'}} aria-label="Periode" value=${rf.m} onChange=${e=>setRf({...rf,m:e.target.value})}><option disabled>Periode aktif: ${org.per}</option><option value="">Semua periode</option>${months.map(m=>h`<option key=${m} value=${m}>${bln(m)}</option>`)}</select></div>`,aksi=h`<div class="aksi">${[['Kas Utama','M3 7h18v12H3zM3 11h18M15 15h3',rf.k===KAS[0],()=>setRf({...rf,k:rf.k===KAS[0]?'':KAS[0]})],['Kegiatan','M3 20L12 4l9 16zM8 20l4-8 4 8',rf.k===KAS[1],()=>setRf({...rf,k:rf.k===KAS[1]?'':KAS[1]})],['Bulan Ini','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',rf.m===kini,()=>setRf({...rf,m:rf.m===kini?'':kini})],['Cari','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',undefined,cari]].map(([l,d,on,f])=>h`<button key=${l} aria-pressed=${on} onClick=${f}><span>${ikon(d)}</span>${l}</button>`)}</div>`;
 const dash=h`<div class="dash grid gap-4">
-<div class="flt"><select class="inp" style=${{width:'auto',background:'#fff'}} aria-label="Periode" value=${rf.m} onChange=${e=>setRf({...rf,m:e.target.value})}><option disabled>Periode aktif: ${org.per}</option><option value="">Semua periode</option>${months.map(m=>h`<option key=${m} value=${m}>${bln(m)}</option>`)}</select></div>
-<div class="aksi">${[['Kas Utama','M3 7h18v12H3zM3 11h18M15 15h3',rf.k===KAS[0],()=>setRf({...rf,k:rf.k===KAS[0]?'':KAS[0]})],['Kegiatan','M3 20L12 4l9 16zM8 20l4-8 4 8',rf.k===KAS[1],()=>setRf({...rf,k:rf.k===KAS[1]?'':KAS[1]})],['Bulan Ini','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',rf.m===kini,()=>setRf({...rf,m:rf.m===kini?'':kini})],['Cari','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',undefined,cari]].map(([l,d,on,f])=>h`<button key=${l} aria-pressed=${on} onClick=${f}><span>${ikon(d)}</span>${l}</button>`)}</div>
-<div class="hero"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-sm font-bold">${hk===KAS[0]?'Saldo Kas Utama':'Saldo Kegiatan'}${rf.m?' s.d. '+bln(rf.m):hk===KAS[0]?' (Rutin)':' (semua ruang)'}</span>${u.length?h`<span class=${'pill '+(ui>=uo?'ok':'warn')}>${ui>=uo?'Arus kas positif':'Arus kas minus'}</span>`:null}</div>
+${!lg&&flt}
+${!lg&&aksi}
+<div class="hero"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-sm font-bold">${hk===KAS[0]?'Saldo Kas Utama':'Saldo Kegiatan'}${rf.m?' s.d. '+bln(rf.m):hk===KAS[0]?' (Rutin)':' (semua ruang)'}</span><div class="kanan flex flex-wrap items-center gap-2">${lg&&flt}${u.length?h`<span class=${'pill '+(ui>=uo?'ok':'warn')}>${ui>=uo?'Arus kas positif':'Arus kas minus'}</span>`:null}</div></div>
 <div class=${'nominal hv '+(hs<0?'go':'')}>${rp(hs)}</div><div class="nominal text-xs mu">Total semua kas ${rp(akhir(sorted.filter(upto)))}</div>
 <div class="wave mt-3" style=${{color:'#B91C1C'}}><i style=${{width:(ui?Math.min(100,Math.round(uo*100/ui)):0)+'%'}}></i><b></b></div>
+${lg&&aksi}
 <div class="grid grid-cols-2 gap-2 mt-3">${[['Pemasukan',ui,'in','gi'],['Pengeluaran',uo,'out','ge']].map(([l,v,j,c])=>h`<div key=${l} class="tile"><div class="lbl">${l}</div><div class=${'nominal tv '+c}>${rp(v)}</div><div class="text-xs mu">${u.filter(t=>t.jenis===j).length} transaksi</div></div>`)}</div></div>
 ${ringkasKeg}
 <div class="card pola-card min-w-0"><h3 class="font-semibold">Pemasukan vs Pengeluaran per Bulan</h3>
