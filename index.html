@@ -225,6 +225,77 @@ body #r>div>header.hdr.hdr{background:linear-gradient(135deg,transparent 0 62%,r
 #r>div>nav .tab.on{box-shadow:0 8px 16px -8px rgba(0,0,0,.55)}
 #r>div>nav .tab.on .ni{background:#B91C1C;color:#fff}
 }
+/* Buku Kas */
+@media screen{
+.bk-judul{font-size:1.25rem;font-weight:800;margin-bottom:.75rem}
+.bk-ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+.bk-ring div{border:1px solid var(--ln);border-top:3px solid #B91C1C;border-radius:12px;padding:.6rem .75rem;min-width:0}
+.bk-ring span{display:block;font-size:.75rem;color:var(--mu)}
+.bk-ring b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+.bk .table-wrap td{vertical-align:middle}
+.bk .inp{width:100%;min-width:0}
+.bk td[data-l="Keterangan"]>div{font-weight:600}
+.bk td[data-l="Keterangan"] .mu{font-weight:400;margin-top:2px}
+.bk tbody tr:hover{background:#FEF5F5}
+.bk td .b2{min-height:36px;padding:.25rem .7rem;border-radius:999px;font-size:.75rem}
+}
+@media screen and (min-width:641px){.bk .table-wrap th{background:#FDECEC;color:#7F1D1D}.bk td:last-child{white-space:nowrap}}
+@media screen and (max-width:640px){
+.bk.card{padding:.85rem}
+.bk-ring{gap:.4rem}.bk-ring div{padding:.45rem .5rem}.bk-ring b{font-size:.82rem}.bk-ring span{font-size:.7rem}
+.bk .rt tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tgl jml" "ket ket" "nota nota" "saldo aksi";align-items:center;gap:.35rem .75rem;border-radius:14px;padding:.75rem;margin-bottom:.6rem}
+.bk .rt tbody td{display:block;padding:0;text-align:left;min-width:0}
+.bk .rt tbody td::before{content:none}
+.bk .rt tbody td:empty{display:none}
+.bk .rt td[data-l="Tanggal"]{grid-area:tgl;font-size:.75rem;color:var(--mu)}
+.bk .rt td[data-l="Keterangan"]{grid-area:ket}
+.bk .rt td[data-l="Bukti/Nota"]{grid-area:nota}
+.bk .rt td[data-l="Masuk"],.bk .rt td[data-l="Keluar"]{grid-area:jml;text-align:right;font-weight:800;font-size:1.05rem}
+.bk .rt td[data-l="Masuk"]:not(:empty)::before{content:"+ "}
+.bk .rt td[data-l="Keluar"]:not(:empty)::before{content:"− "}
+.bk .rt td[data-l="Saldo"]{grid-area:saldo;font-size:.8rem;border-top:1px dashed var(--ln);padding-top:.5rem;align-self:stretch}
+.bk .rt td[data-l="Saldo"]::before{content:"Saldo ";color:var(--mu);font-weight:400}
+.bk .rt td:last-child{grid-area:aksi;text-align:right;border-top:1px dashed var(--ln);padding-top:.5rem}
+.bk .rt td[colspan="7"]{grid-column:1/-1;border:0}
+.bk .rt tfoot{display:none}
+}
+@media screen and (max-width:640px){
+.bk .bk-ring{grid-template-columns:minmax(0,1fr);gap:.35rem}
+.bk .bk-ring div{display:flex;justify-content:space-between;align-items:center;border-top-width:1px;border-left:3px solid #B91C1C;padding:.45rem .7rem}
+.bk .bk-ring b{font-size:.95rem}.bk .bk-ring span{font-size:.8rem}
+}
+/* Buku Kas: panel filter, judul tabel, gembok */
+@media screen{
+.bk-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.bf{display:block;min-width:0}.bf>span{display:block;font-size:.75rem;font-weight:700;color:var(--mu);margin:0 0 .25rem .15rem}
+.bf-cari{position:relative;grid-column:1/-1}.bf-cari svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#B91C1C}
+.bk .bf-cari .inp{padding-left:2.6rem;border-radius:999px}
+.bk-seg{display:none}
+.kunci{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#F1F2F4;border:1px solid #DDDFE3;color:#4B5563;font-size:.75rem;font-weight:600}
+.kunci svg{width:14px;height:14px}
+}
+@media screen and (min-width:641px){.bk .table-wrap thead th{background:#B91C1C;color:#fff;border-color:#B91C1C}}
+@media screen and (min-width:1024px){.bk-f{grid-template-columns:1.6fr repeat(4,minmax(0,1fr))}.bf-cari{grid-column:auto}.bf>span{display:none}}
+@media screen and (max-width:640px){
+.bk-f{background:#FFF7F7;border:1px solid #F3D0D0;border-radius:16px;padding:.75rem}
+.bk-f .inp{border-radius:12px;background:#fff;border-color:#E8D5D5;font-size:1rem;width:100%}
+.bk-seg{display:grid;grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:.25rem;background:#fff;border:1px solid #E8D5D5;border-radius:12px;padding:.25rem}
+.bk-seg button{min-height:40px;border-radius:9px;font-weight:700;font-size:.875rem;color:#6B5252}
+.bk-seg button[aria-pressed=true]{background:#B91C1C;color:#fff}
+.bf-jns{display:none}.bf-sbr,.bf-kas{grid-column:1/-1}.bf-bln{grid-column:1/-1}
+}
+/* Label nota */
+@media screen{
+.struk{display:inline-flex;align-items:stretch;border:1px solid #D5D9E0;border-radius:10px;background:#fff;overflow:hidden;text-align:left;white-space:nowrap;line-height:1.2}
+.struk i{display:flex;align-items:center;justify-content:center;width:30px;background:#E5E7EB;color:#4B5563}
+.struk i svg{width:16px;height:16px}
+.struk>span{padding:.25rem .6rem;border-left:2px dashed #CBD0D8}
+.struk small{display:block;font-size:.65rem;color:var(--mu)}
+.struk b{display:block;font-size:.8rem;color:#374151;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.struk.kosong{border:1px dashed #D97706;background:#FFFBEB}
+.struk.kosong i{background:#FDE68A;color:#92400E}
+.struk.kosong b{color:#92400E}
+}
 </style>
 </head>
 <body>
@@ -389,7 +460,7 @@ ${aktif.length?h`<div class="grid sm:grid-cols-2 gap-3 mt-3">${aktif.map(r=>{con
 <div class=${'nominal text-xl font-extrabold '+(x.s<0?'go':'')}>${rp(x.s)}</div><div class="nominal text-xs mu">Terpakai ${rp(x.k)} dari ${r.target?'target '+rp(r.target):'dana masuk '+rp(x.m)} (${x.p}%)</div>
 <div class="wave mt-1" style=${{color:x.p>100?'#b45309':'#B91C1C'}}><i style=${{width:Math.min(x.p,100)+'%'}}></i><b></b></div>
 <div class="flex flex-wrap gap-2 mt-3">${[['+ Catat',()=>buat('out',r.id)],['Lihat',()=>lihat(r)],['LPJ',()=>cetak(r)],['Tutup / Arsipkan',()=>tutup(r)]].map(([l,f])=>h`<button key=${l} class="ghost" onClick=${f}>${l}</button>`)}</div></div>`})}</div>`:h`<p class="text-sm mu mt-3">Belum ada kegiatan aktif.</p>`}
-${arsip.length?h`<details class="mt-3"><summary class="text-sm font-bold cursor-pointer">Arsip Kegiatan (${arsip.length})</summary>${arsip.map(r=>{const x=ring(r);return h`<div key=${r.id} class="flex flex-wrap items-center gap-2 py-2 border-t"><div class="flex-1 min-w-0"><div class="text-sm font-semibold">🔒 ${r.nama}</div><div class="nominal text-xs mu">Ditutup ${fd(r.tutup)} · masuk ${rp(x.m)} · keluar ${rp(x.k)} · sisa ${rp(x.s)}</div></div><button class="ghost" onClick=${()=>lihat(r)}>Lihat</button><button class="ghost" onClick=${()=>cetak(r)}>LPJ</button></div>`})}</details>`:null}</div>`;
+${arsip.length?h`<details class="mt-3"><summary class="text-sm font-bold cursor-pointer">Arsip Kegiatan (${arsip.length})</summary>${arsip.map(r=>{const x=ring(r);return h`<div key=${r.id} class="flex flex-wrap items-center gap-2 py-2 border-t"><div class="flex-1 min-w-0"><div class="text-sm font-semibold flex items-center gap-2"><span class="kunci">${ikon('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2')}</span>${r.nama}</div><div class="nominal text-xs mu">Ditutup ${fd(r.tutup)} · masuk ${rp(x.m)} · keluar ${rp(x.k)} · sisa ${rp(x.s)}</div></div><button class="ghost" onClick=${()=>lihat(r)}>Lihat</button><button class="ghost" onClick=${()=>cetak(r)}>LPJ</button></div>`})}</details>`:null}</div>`;
 const ringkasKeg=h`<div class="card pola-card min-w-0"><div class="flex justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setTab('keg')}>Kelola Kegiatan ›</button></div>
 ${aktif.length?h`<div class="grid sm:grid-cols-2 gap-3 mt-3">${[...aktif].sort((a,b)=>b.tgl.localeCompare(a.tgl)).slice(0,2).map(r=>{const x=ring(r);return h`<button key=${r.id} class="ruang block w-full text-left" onClick=${()=>setTab('keg')}><span class="flex justify-between items-start gap-2"><b class="min-w-0 line-clamp-2">${r.nama}</b><span class="text-xs mu shrink-0">${r.tgl?fd(r.tgl):''}</span></span><span class=${'block nominal text-lg font-extrabold '+(x.s<0?'go':'')}>${rp(x.s)}</span><span class="block nominal text-xs mu">Terpakai ${x.p}% dari ${r.target?'anggaran':'dana masuk'}</span><span class="wave mt-1" style=${{color:x.p>100?'#b45309':'#B91C1C'}}><i style=${{width:Math.min(x.p,100)+'%'}}></i><b></b></span></button>`})}</div>`:h`<p class="text-sm mu mt-3">Belum ada kegiatan aktif.</p>`}
 ${aktif.length>2?h`<p class="text-xs mu mt-2">${aktif.length-2} kegiatan lain ada di tab Kegiatan.</p>`:null}</div>`;
@@ -416,10 +487,10 @@ const base=sorted.filter(t=>!fl.k||(fl.k[0]==='#'?t.keg===fl.k.slice(1):t.kas===
 rows=runs(base).filter(([t])=>(!fl.m||t.tgl.startsWith(fl.m))&&(!fl.j||t.jenis===fl.j)&&(!fl.s||t.kat===fl.s)&&(!qq||(t.ket+' '+t.kat+' '+lbl(t.kat)+' '+t.bukti).toLowerCase().includes(qq))),
 sum=j=>rows.reduce((a,[t])=>t.jenis===j&&(fl.k||t.kat!==TRF)?a+t.nom:a,0);
 const sel=(k,o,ph)=>h`<select class="inp" value=${fl[k]} onChange=${e=>setFl({...fl,[k]:e.target.value})}><option value="">${ph}</option>${o.map(x=>h`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select>`;
-const bku=h`<div class="card pola-card"><div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3"><input type="month" class="inp" value=${fl.m} onChange=${e=>setFl({...fl,m:e.target.value})}/>${sel('j',[['in','Pemasukan'],['out','Pengeluaran']],'Semua jenis')}<select class="inp" value=${fl.s} onChange=${e=>setFl({...fl,s:e.target.value})}><option value="">Semua sumber & keperluan</option>${[['in','Sumber Pemasukan',IN],['out','Keperluan',OUT]].map(([j,l,a])=>h`<optgroup key=${j} label=${l}>${[...new Set([...a,...tx.filter(t=>t.jenis===j).map(t=>t.kat)])].map(c=>h`<option key=${c} value=${c}>${lbl(c)}</option>`)}</optgroup>`)}</select>${sel('k',[[KAS[0],'Kas Utama'],[KAS[1],'Semua kegiatan'],...keg.map(r=>['#'+r.id,r.nama+(r.tutup?' (arsip)':'')])],'Semua kas')}<input class="inp" id="cari" placeholder="Cari keterangan…" value=${fl.q} onChange=${e=>setFl({...fl,q:e.target.value})}/></div>
+const bku=h`<div class="card pola-card bk"><h3 class="bk-judul">Buku Kas</h3><div class="bk-ring np">${[['Total masuk',sum('in'),'gi'],['Total keluar',sum('out'),'ge'],['Selisih',sum('in')-sum('out'),'']].map(([l,v,c])=>h`<div key=${l}><span>${l}</span><b class=${'nominal '+c}>${rp(v)}</b></div>`)}</div><div class="bk-f mb-3"><div class="bf bf-cari">${ikon('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5')}<input class="inp" id="cari" aria-label="Cari keterangan" placeholder="Cari keterangan…" value=${fl.q} onChange=${e=>setFl({...fl,q:e.target.value})}/></div><div class="bk-seg" role="group" aria-label="Jenis transaksi">${[['','Semua'],['in','Masuk'],['out','Keluar']].map(([v,l])=>h`<button key=${v} aria-pressed=${fl.j===v} onClick=${()=>setFl({...fl,j:v})}>${l}</button>`)}</div><label class="bf bf-bln"><span>Bulan</span><input type="month" aria-label="Bulan" class="inp" value=${fl.m} onChange=${e=>setFl({...fl,m:e.target.value})}/></label><label class="bf bf-jns"><span>Jenis</span>${sel('j',[['in','Pemasukan'],['out','Pengeluaran']],'Semua jenis')}</label><label class="bf bf-sbr"><span>Sumber & keperluan</span><select class="inp" value=${fl.s} onChange=${e=>setFl({...fl,s:e.target.value})}><option value="">Semua sumber & keperluan</option>${[['in','Sumber Pemasukan',IN],['out','Keperluan',OUT]].map(([j,l,a])=>h`<optgroup key=${j} label=${l}>${[...new Set([...a,...tx.filter(t=>t.jenis===j).map(t=>t.kat)])].map(c=>h`<option key=${c} value=${c}>${lbl(c)}</option>`)}</optgroup>`)}</select></label><label class="bf bf-kas"><span>Kas</span>${sel('k',[[KAS[0],'Kas Utama'],[KAS[1],'Semua kegiatan'],...keg.map(r=>['#'+r.id,r.nama+(r.tutup?' (arsip)':'')])],'Semua kas')}</label></div>
 <div class="flex flex-wrap justify-between items-center gap-2 text-sm mb-2"><span class="mu">${rows.length} dari ${tx.length} transaksi · ${rows.filter(([t])=>!t.bukti).length} tanpa bukti${fl.k?' · saldo berjalan kas terpilih':' · saldo berjalan seluruh kas'}</span><button class="b2" onClick=${()=>setFl(F0)}>Reset filter</button></div>
 <div class="table-wrap bkw"><table class="t rt"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Bukti/Nota</th><th class="r">Masuk</th><th class="r">Keluar</th><th class="r">Saldo</th><th class="r np">Aksi</th></tr></thead><tbody>
-${rows.length?rows.map(([t,s])=>h`<tr key=${t.id}><td data-l="Tanggal" class="whitespace-nowrap">${fd(t.tgl)}</td><td data-l="Keterangan"><div>${t.ket}<div class="text-xs mu">${t.jenis==='in'?'Sumber Pemasukan':'Keperluan'}: ${lbl(t.kat)} · ${nmKas(t)}</div></div></td><td data-l="Bukti/Nota"><span class=${'nota '+(t.bukti?'ok':'warn')}>${t.bukti?'✓ '+t.bukti:'Tanpa bukti'}</span></td><td data-l="Masuk" class="r nominal gi">${t.jenis==='in'?rp(t.nom):''}</td><td data-l="Keluar" class="r nominal ge">${t.jenis==='out'?rp(t.nom):''}</td><td data-l="Saldo" class="r nominal font-medium">${rp(s)}</td><td class="r nominal np"><span></span>${terkunci(t)?h`<span class="text-xs mu">🔒 Terkunci</span>`:h`<span><button class="b2" onClick=${()=>{setEd(t);setTab('in')}}>Edit</button> <button class="b2 go" onClick=${()=>del(t)}>Hapus</button></span>`}</td></tr>`):h`<tr><td colspan="7">${tx.length?kosong('Tidak ada hasil untuk filter ini','Ubah bulan, jenis, kategori, kas, atau kata pencarian.',h`<button class="btn" onClick=${()=>setFl(F0)}>Reset filter</button>`):kosong('Belum ada transaksi','Catat pemasukan atau pengeluaran pertama.',h`<button class="btn" onClick=${()=>setTab('in')}>+ Catat Transaksi</button>`)}</td></tr>`}
+${rows.length?rows.map(([t,s])=>h`<tr key=${t.id}><td data-l="Tanggal" class="whitespace-nowrap">${fd(t.tgl)}</td><td data-l="Keterangan"><div>${t.ket}<div class="text-xs mu">${t.jenis==='in'?'Sumber Pemasukan':'Keperluan'}: ${lbl(t.kat)} · ${nmKas(t)}</div></div></td><td data-l="Bukti/Nota"><span class=${'struk '+(t.bukti?'':'kosong')}><i>${ikon(t.bukti?'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6':'M12 4l9 16H3zM12 10v4M12 17v.5')}</i><span><small>${t.bukti?'No. Nota':'Belum ada'}</small><b>${t.bukti||'Tanpa bukti'}</b></span></span></td><td data-l="Masuk" class="r nominal gi">${t.jenis==='in'?rp(t.nom):''}</td><td data-l="Keluar" class="r nominal ge">${t.jenis==='out'?rp(t.nom):''}</td><td data-l="Saldo" class="r nominal font-medium">${rp(s)}</td><td class="r nominal np"><span></span>${terkunci(t)?h`<span class="kunci">${ikon('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2')}Terkunci</span>`:h`<span><button class="b2" onClick=${()=>{setEd(t);setTab('in')}}>Edit</button> <button class="b2 go" onClick=${()=>del(t)}>Hapus</button></span>`}</td></tr>`):h`<tr><td colspan="7">${tx.length?kosong('Tidak ada hasil untuk filter ini','Ubah bulan, jenis, kategori, kas, atau kata pencarian.',h`<button class="btn" onClick=${()=>setFl(F0)}>Reset filter</button>`):kosong('Belum ada transaksi','Catat pemasukan atau pengeluaran pertama.',h`<button class="btn" onClick=${()=>setTab('in')}>+ Catat Transaksi</button>`)}</td></tr>`}
 </tbody><tfoot><tr class="font-bold"><td colspan="3">Total (sesuai filter)</td><td data-l="Masuk" class="r nominal gi">${rp(sum('in'))}</td><td data-l="Keluar" class="r nominal ge">${rp(sum('out'))}</td><td colspan="2"></td></tr></tfoot></table></div></div>`;
 const lr=lk[0]==='#'?keg.find(r=>r.id===lk.slice(1)):null,lu=lk===KAS[0],
 lh=sorted.filter(t=>lr?t.keg===lr.id:lu?t.kas===KAS[0]:t.kat!==TRF),li=jm(lh,'in'),lo=jm(lh,'out');
