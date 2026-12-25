@@ -420,18 +420,8 @@ body .hdr.hdr .wm{position:fixed;left:2.5rem;right:auto;top:auto;bottom:1.4rem;w
 .kg-log i.kik svg{width:20px;height:20px}
 }
 @media screen and (max-width:1023px){
-.kg-atas{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#A91B1B;padding:1rem .5rem .75rem;text-align:center}
-.kg-atas>div{background:none;padding:.6rem .25rem 0;border-top:1px solid rgba(255,255,255,.25)}
-.kg-atas>div:nth-child(3){grid-column:1/-1;order:-1;border:0;padding:0 0 .8rem}
-.kg-atas>div:nth-child(3) b{font-size:1.9rem;font-weight:800;line-height:1.3}
-.kg-atas>div+div:not(:nth-child(3)){border-left:1px solid rgba(255,255,255,.25)}
-.kg-atas span{font-size:.7rem}.kg-atas b{font-size:.8rem;white-space:nowrap}
 }
 @media screen and (max-width:1023px){
-.kg-atas{background:#F6F7F9;border:1px solid #E3E6EA;border-top:4px solid #A91B1B}
-.kg-atas>div{color:#1F2937;border-color:#E3E6EA!important}
-.kg-atas span{color:#5C6470}
-.kg-atas>div:nth-child(3) b{color:#A91B1B}
 }
 @media screen{.kg-hias{display:none}}
 @media screen and (max-width:640px){
@@ -449,13 +439,6 @@ body .hdr.hdr{padding-top:.7rem!important;padding-bottom:.85rem!important}
 .hero .pill.warn::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207l6%206%204-4%206%208M15%2017h5v-5%27/%3E%3C/svg%3E") center/13px no-repeat,#B45309}
 }
 @media screen and (max-width:1023px){
-.kg-atas{border-top:1px solid #E3E6EA;background:#fff}
-.kg-hias{display:block;grid-column:1/-1;order:-2;border:0!important;padding:0!important}
-.kg-atas>.kg-hias svg{display:block;width:100%;height:auto}
-.kg-atas .kg-hias b{display:inline;font-size:.8rem;color:#A91B1B}
-.kg-meter{height:12px;border-radius:99px;background:#E7EAEE;margin:.6rem .5rem .35rem;overflow:hidden}
-.kg-meter i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(135deg,#A91B1B 0 8px,#C0392B 8px 16px)}
-.kg-hias small{display:block;font-size:.72rem;color:#5C6470;padding-bottom:.7rem;border-bottom:2px dashed #D5D9E0;margin:0 .5rem .7rem}
 }
 @media screen and (max-width:640px){
 body .hdr.hdr .wm{width:140px;right:-24px;top:-9px;transform:none}
@@ -478,12 +461,26 @@ body .btn.btn,body .b2.b2,body .ghost.ghost,body .cta.cta,body .bkp.bkp,body .in
 }
 @media screen and (min-width:1024px){body #r>div>header.hdr.hdr{border-radius:0!important}.fm .fm-kanan>.pratinjau{border-radius:var(--r-kartu) var(--r-kartu) 0 0!important}}
 @media screen and (max-width:1023px){
-.kg-atas .kg-dekat{display:flex;align-items:stretch;text-align:left;margin:.75rem .5rem 0;border:1px solid #E3E6EA;border-radius:16px;overflow:hidden}
-.kg-atas .kg-dekat>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:5rem;padding:.6rem;background:#A91B1B;color:#fff;border-right:3px dashed #fff}
-.kg-atas .kg-dekat strong{font-size:2rem;line-height:1.1}.kg-atas .kg-dekat>div small{color:#fff;font-size:.7rem;border:0;margin:0;padding:0}
-.kg-atas .kg-dekat>span{display:block;padding:.6rem .8rem;min-width:0;color:#1F2937}
-.kg-atas .kg-dekat>span small{display:block;font-size:.7rem;color:#5C6470;border:0;margin:0;padding:0}
-.kg-atas .kg-dekat>span b{display:block;white-space:normal;font-size:.9rem;color:#1F2937;margin:.1rem 0}
+}
+@media screen and (max-width:1023px){
+}
+@media screen and (max-width:1023px){
+.kg-atas{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:.5rem;background:#fff;border:1px solid #E3E6EA;border-left:4px solid #A91B1B;padding:.8rem .9rem}
+.kg-atas>div{background:none;color:#1F2937;padding:.55rem 0 0;border-top:1px solid #ECEEF2}
+.kg-atas>div:nth-child(2){grid-column:1/-1;order:-1;border:0;padding:0 0 .55rem}
+.kg-atas span{font-size:.7rem;color:#5C6470}.kg-atas b{font-size:.9rem;line-height:1.3;white-space:nowrap}
+.kg-atas>div:nth-child(2) b{font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+}
+@media screen{body .hdr.hdr::after{display:none}body .hdr.hdr{box-shadow:none}}
+/* Persentase kegiatan berbentuk buah */
+@media screen{
+.kg-cincin.kg-cincin{position:relative;background:none;border-radius:0;width:64px;height:64px;--buah:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M30%2016c6-6%2024-6%2025%2012%201%2016-10%2031-18%2031-3%200-4-2-7-2s-4%202-7%202C15%2059%204%2044%205%2028%206%2010%2024%2010%2030%2016z%27/%3E%3C/svg%3E");--daun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M30%2017q-1-9%204-13%27%20fill%3D%27none%27%20stroke%3D%27%236B4423%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M33%2010q10-11%2018-4-8%2010-18%204z%27%20fill%3D%27%233F8F4F%27/%3E%3C/svg%3E");--kosong:#F7DADA;--isi:#C62828}
+.kg .ruang:nth-child(4n) .kg-cincin{--buah:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2735%27%20r%3D%2724%27/%3E%3C/svg%3E");--daun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M30%2012V6%27%20stroke%3D%27%236B4423%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M31%2010q9-10%2019-3-9%2010-19%203z%27%20fill%3D%27%233F8F4F%27/%3E%3C/svg%3E");--kosong:#FDE9C8;--isi:#D9730D}
+.kg .ruang:nth-child(4n+3) .kg-cincin{--buah:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M30%2059C18%2055%205%2038%206%2026%207%2014%2019%2011%2030%2017c11-6%2023-3%2024%209%201%2012-12%2029-24%2033z%27/%3E%3C/svg%3E");--daun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M30%2019L16%2013l9%200-4-8%209%206%201-9%203%209%209-6-4%209%208%200-14%205z%27%20fill%3D%27%233F8F4F%27/%3E%3C/svg%3E");--kosong:#FADCE0;--isi:#B71C3C}
+.kg .ruang:nth-child(4n+2) .kg-cincin{--buah:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2735%27%20r%3D%2724%27/%3E%3C/svg%3E");--daun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2314501F%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M30%2012l-3%208%204%208-4%208%204%209-2%2014%27/%3E%3Cpath%20d%3D%27M19%2015q-8%209-7%2019l3%205-2%207%205%209%27/%3E%3Cpath%20d%3D%27M41%2015q8%209%207%2019l-3%205%202%207-5%209%27/%3E%3C/g%3E%3Cpath%20d%3D%27M30%2011q0-7%207-8%27%20fill%3D%27none%27%20stroke%3D%27%236B4423%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E");--kosong:#D5EBC8;--isi:#3E9B45}
+.kg-cincin::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--isi) calc(var(--p)*.7% + 10%),var(--kosong) 0);-webkit-mask:var(--buah) center/100% no-repeat;mask:var(--buah) center/100% no-repeat}
+.kg-cincin::after{content:"";position:absolute;inset:0;background:var(--daun) center/100% no-repeat}
+.kg-cincin em{position:relative;z-index:1;margin-top:10px;font-size:.72rem;background:#fff;border-radius:99px;padding:0 .35rem;color:#1F2937;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 }
 </style>
 </head>
@@ -649,7 +646,7 @@ setD(x=>({...x,keg:[...(x.keg||[]),{id:uid(),nama:n,tgl:baru.tgl,target:tg,tutup
 const tutup=r=>{const sisa=akhir(sorted.filter(t=>t.keg===r.id)),jalan=pindah=>{const t=today(),p={tgl:t,kat:TRF,bukti:'',nom:sisa};
 setD(x=>({...x,keg:x.keg.map(k=>k.id===r.id?{...k,tutup:t}:k),tx:pindah?[...x.tx,{...p,id:uid(),jenis:'out',kas:KAS[1],keg:r.id,ket:'Pengembalian sisa saldo ke Kas Utama'},{...p,id:uid(),jenis:'in',kas:KAS[0],keg:'',ket:'Sisa saldo kegiatan '+r.nama}]:x.tx}));say('Kegiatan diarsipkan')};
 setAsk({judul:'Tutup “'+r.nama+'”?',isi:(sisa>0?'Sisa saldo '+rp(sisa)+'. ':sisa<0?'Kegiatan defisit '+rp(-sisa)+'. ':'')+'Setelah ditutup, kegiatan hanya bisa dilihat dan dicetak.',label:sisa>0?'Tutup & pindahkan':'Ya, tutup',alt:sisa>0?{label:'Tutup tanpa memindahkan',fn:()=>jalan(false)}:null,ya:()=>jalan(sisa>0)})};
-const seksi=h`<div class="card pola-card min-w-0 kg"><div class="kg-atas">${(()=>{const m=aktif.reduce((a,r)=>a+ring(r).m,0),k=aktif.reduce((a,r)=>a+ring(r).k,0),pp=m?Math.round(k*100/m):0;return h`<div class="kg-hias">${(()=>{const d=aktif.filter(r=>r.tgl&&r.tgl>=today()).sort((a,b)=>a.tgl<b.tgl?-1:1)[0];if(!d)return h`<div class="kg-dekat"><span><small>Kegiatan terdekat</small><b>Belum ada jadwal</b></span></div>`;const n=Math.round((new Date(d.tgl)-new Date(today()))/864e5);return h`<div class="kg-dekat"><div><strong>${n}</strong><small>${n?'hari lagi':'hari ini'}</small></div><span><small>Kegiatan terdekat</small><b>${d.nama}</b><small>${fd(d.tgl)} · saldo ${rp(ring(d).s)}</small></span></div>`})()}<div class="kg-meter" role="img" aria-label=${'Dana terpakai '+pp+' persen dari dana masuk'}><i style=${{width:Math.min(pp,100)+'%'}}></i></div><small>Bekal terpakai <b>${pp}%</b> dari dana masuk</small></div>`})()}${[['Kegiatan aktif',aktif.length],['Saldo kegiatan',rp(aktif.reduce((a,r)=>a+ring(r).s,0))],['Total terpakai',rp(aktif.reduce((a,r)=>a+ring(r).k,0))],['Diarsipkan',arsip.length]].map(([l,v])=>h`<div key=${l}><span>${l}</span><b>${v}</b></div>`)}</div><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setBaru(baru?null:{nama:'',tgl:today(),target:''})}>${baru?'Batal':'+ Buat Kegiatan Baru'}</button></div>
+const seksi=h`<div class="card pola-card min-w-0 kg"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setBaru(baru?null:{nama:'',tgl:today(),target:''})}>${baru?'Batal':'+ Buat Kegiatan Baru'}</button></div>
 ${baru?h`<div class="grid sm:grid-cols-3 gap-2 mt-3">${[['nama','Nama acara','text'],['tgl','Tanggal','date'],['target','Target anggaran (opsional)','text']].map(([k,l,ty])=>h`<label key=${k} class="block"><span class="lbl block mb-1">${l}</span><input class="inp" type=${ty} value=${baru[k]} onChange=${e=>setBaru({...baru,[k]:e.target.value})}/></label>`)}<button class="btn sm:col-span-3" onClick=${buatKeg}>Simpan Kegiatan</button></div>`:null}
 ${aktif.length?h`<div class="grid sm:grid-cols-2 gap-3 mt-3">${aktif.map(r=>{const x=ring(r);const hr=r.tgl?Math.round((new Date(r.tgl)-new Date(today()))/864e5):null;return h`<div key=${r.id} class="ruang"><div class="kg-info"><span class="kg-cincin" style=${{'--p':Math.min(x.p,100),'--w':x.p>100?'#B45309':'#B91C1C'}}><em>${x.p}%</em></span>${hr===null?null:h`<span class=${'kg-hari '+(hr<0?'lewat':'')}>${hr>0?hr+' hari lagi':hr===0?'Hari ini':'Sudah lewat'}</span>`}<span class="kg-io"><span class="gi">Masuk ${rp(x.m)}</span><span class="ge">Keluar ${rp(x.k)}</span></span></div><div class="flex justify-between items-start gap-2"><b class="min-w-0 line-clamp-2">${r.nama}</b><span class="text-xs mu shrink-0">${r.tgl?fd(r.tgl):''}</span></div>
 <div class=${'nominal text-xl font-extrabold '+(x.s<0?'go':'')}>${rp(x.s)}</div><div class="nominal text-xs mu">Terpakai ${rp(x.k)} dari ${r.target?'target '+rp(r.target):'dana masuk '+rp(x.m)} (${x.p}%)</div>
