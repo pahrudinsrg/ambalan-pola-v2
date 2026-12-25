@@ -436,12 +436,14 @@ body .hdr.hdr .wm{position:fixed;left:2.5rem;right:auto;top:auto;bottom:1.4rem;w
 @media screen{.kg-hias{display:none}}
 @media screen and (max-width:640px){
 /* header: logo dan identitas lebih kecil agar tidak menimpa WOSM */
-.hdr .hg .frame{width:2.6rem;height:2.9rem}
-.hdr .hg h1{font-size:1.05rem}
-.hdr .hid p{font-size:.68rem;line-height:1.4}
-body .hdr .wm{width:122px;right:-8px}
+body .hdr.hdr{padding-top:.7rem!important;padding-bottom:.85rem!important}
+.hdr .hg{row-gap:.45rem;column-gap:.55rem}
+.hdr .hg .frame{width:2.1rem;height:2.35rem}
+.hdr .hg h1{font-size:.95rem;line-height:1.2}
+.hdr .hid p{font-size:.62rem;line-height:1.35}
+.hdr .hg .bkp{min-height:34px;font-size:.7rem;padding-top:.2rem;padding-bottom:.2rem}
 /* status arus kas */
-.hero .pill.ok,.hero .pill.warn{display:inline-flex;align-items:center;gap:.45rem;padding:.25rem .8rem .25rem .25rem;background:#fff;border:1px solid #BBE3C8;color:#166534;font-weight:800;box-shadow:0 4px 10px -6px rgba(22,101,52,.55)}
+.hero .pill.ok,.hero .pill.warn{display:flex;width:max-content;margin-top:.6rem;align-items:center;gap:.45rem;padding:.25rem .8rem .25rem .25rem;background:#fff;border:1px solid #BBE3C8;color:#166534;font-weight:800;box-shadow:0 4px 10px -6px rgba(22,101,52,.55)}
 .hero .pill.ok::before,.hero .pill.warn::before{content:"";width:22px;height:22px;border-radius:99px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2017l6-6%204%204%206-8M15%207h5v5%27/%3E%3C/svg%3E") center/13px no-repeat,#15803D}
 .hero .pill.warn{border-color:#F3D08A;color:#92400E}
 .hero .pill.warn::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207l6%206%204-4%206%208M15%2017h5v-5%27/%3E%3C/svg%3E") center/13px no-repeat,#B45309}
@@ -454,6 +456,34 @@ body .hdr .wm{width:122px;right:-8px}
 .kg-meter{height:12px;border-radius:99px;background:#E7EAEE;margin:.6rem .5rem .35rem;overflow:hidden}
 .kg-meter i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(135deg,#A91B1B 0 8px,#C0392B 8px 16px)}
 .kg-hias small{display:block;font-size:.72rem;color:#5C6470;padding-bottom:.7rem;border-bottom:2px dashed #D5D9E0;margin:0 .5rem .7rem}
+}
+@media screen and (max-width:640px){
+body .hdr.hdr .wm{width:140px;right:-24px;top:-9px;transform:none}
+.hdr .hg .frame{align-self:start;margin-top:3px}
+.hdr .hg .frame img{object-position:top}
+.hdr .hg .hid{align-self:start}
+}
+@media screen{
+.kemah .api{transform-origin:192px 134px;animation:nyala .9s ease-in-out infinite alternate}
+.kemah .bintang{animation:kedip 2s ease-in-out infinite alternate}.kemah .b2{animation-delay:1s}
+@keyframes nyala{to{transform:scale(1.07,.92)}}
+@keyframes kedip{to{opacity:.25}}
+}
+@media screen and (prefers-reduced-motion:reduce){.kemah *{animation:none!important}}
+/* Sudut seragam: kartu 16px, tombol dan isian 10px */
+@media screen{
+body{--r-kartu:16px;--r-kontrol:10px}
+body .card.card,body .pola-card.pola-card,body .hdr.hdr,body .hero.hero,body .ruang.ruang,.kg-atas,.kg-log,.kg-baru,.bk-f,.bk-ring>div,.fm-saldo,.fm-akhir,.fm-nom,.hero .grid>div,.kantong,.table-wrap.table-wrap{border-radius:var(--r-kartu)!important}
+body .btn.btn,body .b2.b2,body .ghost.ghost,body .cta.cta,body .bkp.bkp,body .inp.inp,body select.inp,.chip.chip,.seg,.seg button,.bk-seg,.bk-seg button,.aksi button,.aksi span,.navbar .tab,.kik.kik{border-radius:var(--r-kontrol)!important}
+}
+@media screen and (min-width:1024px){body #r>div>header.hdr.hdr{border-radius:0!important}.fm .fm-kanan>.pratinjau{border-radius:var(--r-kartu) var(--r-kartu) 0 0!important}}
+@media screen and (max-width:1023px){
+.kg-atas .kg-dekat{display:flex;align-items:stretch;text-align:left;margin:.75rem .5rem 0;border:1px solid #E3E6EA;border-radius:16px;overflow:hidden}
+.kg-atas .kg-dekat>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:5rem;padding:.6rem;background:#A91B1B;color:#fff;border-right:3px dashed #fff}
+.kg-atas .kg-dekat strong{font-size:2rem;line-height:1.1}.kg-atas .kg-dekat>div small{color:#fff;font-size:.7rem;border:0;margin:0;padding:0}
+.kg-atas .kg-dekat>span{display:block;padding:.6rem .8rem;min-width:0;color:#1F2937}
+.kg-atas .kg-dekat>span small{display:block;font-size:.7rem;color:#5C6470;border:0;margin:0;padding:0}
+.kg-atas .kg-dekat>span b{display:block;white-space:normal;font-size:.9rem;color:#1F2937;margin:.1rem 0}
 }
 </style>
 </head>
@@ -619,7 +649,7 @@ setD(x=>({...x,keg:[...(x.keg||[]),{id:uid(),nama:n,tgl:baru.tgl,target:tg,tutup
 const tutup=r=>{const sisa=akhir(sorted.filter(t=>t.keg===r.id)),jalan=pindah=>{const t=today(),p={tgl:t,kat:TRF,bukti:'',nom:sisa};
 setD(x=>({...x,keg:x.keg.map(k=>k.id===r.id?{...k,tutup:t}:k),tx:pindah?[...x.tx,{...p,id:uid(),jenis:'out',kas:KAS[1],keg:r.id,ket:'Pengembalian sisa saldo ke Kas Utama'},{...p,id:uid(),jenis:'in',kas:KAS[0],keg:'',ket:'Sisa saldo kegiatan '+r.nama}]:x.tx}));say('Kegiatan diarsipkan')};
 setAsk({judul:'Tutup “'+r.nama+'”?',isi:(sisa>0?'Sisa saldo '+rp(sisa)+'. ':sisa<0?'Kegiatan defisit '+rp(-sisa)+'. ':'')+'Setelah ditutup, kegiatan hanya bisa dilihat dan dicetak.',label:sisa>0?'Tutup & pindahkan':'Ya, tutup',alt:sisa>0?{label:'Tutup tanpa memindahkan',fn:()=>jalan(false)}:null,ya:()=>jalan(sisa>0)})};
-const seksi=h`<div class="card pola-card min-w-0 kg"><div class="kg-atas">${(()=>{const m=aktif.reduce((a,r)=>a+ring(r).m,0),k=aktif.reduce((a,r)=>a+ring(r).k,0),pp=m?Math.round(k*100/m):0;return h`<div class="kg-hias"><svg viewBox="0 0 320 70" aria-hidden="true"><circle cx="276" cy="16" r="9" fill="#FCD34D"/><path d="M0 70Q60 38 130 58T320 46V70z" fill="#DCEBDD"/><path d="M52 62L86 18l34 44z" fill="#A91B1B"/><path d="M86 18L74 62h24z" fill="#7F1212"/><path d="M86 18V6h16l-5 5 5 5H86" fill="#D97706"/><path d="M196 62q-12-14 2-28 0 10 8 12 0-14 10-20-2 14 8 22 6 14-8 14z" fill="#F59E0B"/><path d="M204 62q-6-8 4-16 8 8 4 16z" fill="#DC2626"/><path d="M190 60l36 8M226 60l-36 8" stroke="#78350F" stroke-width="4" stroke-linecap="round"/></svg><div class="kg-meter" role="img" aria-label=${'Dana terpakai '+pp+' persen dari dana masuk'}><i style=${{width:Math.min(pp,100)+'%'}}></i></div><small>Bekal terpakai <b>${pp}%</b> dari dana masuk</small></div>`})()}${[['Kegiatan aktif',aktif.length],['Saldo kegiatan',rp(aktif.reduce((a,r)=>a+ring(r).s,0))],['Total terpakai',rp(aktif.reduce((a,r)=>a+ring(r).k,0))],['Diarsipkan',arsip.length]].map(([l,v])=>h`<div key=${l}><span>${l}</span><b>${v}</b></div>`)}</div><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setBaru(baru?null:{nama:'',tgl:today(),target:''})}>${baru?'Batal':'+ Buat Kegiatan Baru'}</button></div>
+const seksi=h`<div class="card pola-card min-w-0 kg"><div class="kg-atas">${(()=>{const m=aktif.reduce((a,r)=>a+ring(r).m,0),k=aktif.reduce((a,r)=>a+ring(r).k,0),pp=m?Math.round(k*100/m):0;return h`<div class="kg-hias">${(()=>{const d=aktif.filter(r=>r.tgl&&r.tgl>=today()).sort((a,b)=>a.tgl<b.tgl?-1:1)[0];if(!d)return h`<div class="kg-dekat"><span><small>Kegiatan terdekat</small><b>Belum ada jadwal</b></span></div>`;const n=Math.round((new Date(d.tgl)-new Date(today()))/864e5);return h`<div class="kg-dekat"><div><strong>${n}</strong><small>${n?'hari lagi':'hari ini'}</small></div><span><small>Kegiatan terdekat</small><b>${d.nama}</b><small>${fd(d.tgl)} · saldo ${rp(ring(d).s)}</small></span></div>`})()}<div class="kg-meter" role="img" aria-label=${'Dana terpakai '+pp+' persen dari dana masuk'}><i style=${{width:Math.min(pp,100)+'%'}}></i></div><small>Bekal terpakai <b>${pp}%</b> dari dana masuk</small></div>`})()}${[['Kegiatan aktif',aktif.length],['Saldo kegiatan',rp(aktif.reduce((a,r)=>a+ring(r).s,0))],['Total terpakai',rp(aktif.reduce((a,r)=>a+ring(r).k,0))],['Diarsipkan',arsip.length]].map(([l,v])=>h`<div key=${l}><span>${l}</span><b>${v}</b></div>`)}</div><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold">Kegiatan Aktif</h3><button class="ghost" onClick=${()=>setBaru(baru?null:{nama:'',tgl:today(),target:''})}>${baru?'Batal':'+ Buat Kegiatan Baru'}</button></div>
 ${baru?h`<div class="grid sm:grid-cols-3 gap-2 mt-3">${[['nama','Nama acara','text'],['tgl','Tanggal','date'],['target','Target anggaran (opsional)','text']].map(([k,l,ty])=>h`<label key=${k} class="block"><span class="lbl block mb-1">${l}</span><input class="inp" type=${ty} value=${baru[k]} onChange=${e=>setBaru({...baru,[k]:e.target.value})}/></label>`)}<button class="btn sm:col-span-3" onClick=${buatKeg}>Simpan Kegiatan</button></div>`:null}
 ${aktif.length?h`<div class="grid sm:grid-cols-2 gap-3 mt-3">${aktif.map(r=>{const x=ring(r);const hr=r.tgl?Math.round((new Date(r.tgl)-new Date(today()))/864e5):null;return h`<div key=${r.id} class="ruang"><div class="kg-info"><span class="kg-cincin" style=${{'--p':Math.min(x.p,100),'--w':x.p>100?'#B45309':'#B91C1C'}}><em>${x.p}%</em></span>${hr===null?null:h`<span class=${'kg-hari '+(hr<0?'lewat':'')}>${hr>0?hr+' hari lagi':hr===0?'Hari ini':'Sudah lewat'}</span>`}<span class="kg-io"><span class="gi">Masuk ${rp(x.m)}</span><span class="ge">Keluar ${rp(x.k)}</span></span></div><div class="flex justify-between items-start gap-2"><b class="min-w-0 line-clamp-2">${r.nama}</b><span class="text-xs mu shrink-0">${r.tgl?fd(r.tgl):''}</span></div>
 <div class=${'nominal text-xl font-extrabold '+(x.s<0?'go':'')}>${rp(x.s)}</div><div class="nominal text-xs mu">Terpakai ${rp(x.k)} dari ${r.target?'target '+rp(r.target):'dana masuk '+rp(x.m)} (${x.p}%)</div>
@@ -633,8 +663,9 @@ ${aktif.length>2?h`<p class="text-xs mu mt-2">${aktif.length-2} kegiatan lain ad
 const flt=h`<div class="flt"><select class="inp" style=${{width:'auto',background:'#fff'}} aria-label="Periode" value=${rf.m} onChange=${e=>setRf({...rf,m:e.target.value})}><option disabled>Periode aktif: ${org.per}</option><option value="">Semua periode</option>${months.map(m=>h`<option key=${m} value=${m}>${bln(m)}</option>`)}</select></div>`,aksi=h`<div class="aksi">${[['Kas Utama','M3 7h18v12H3zM3 11h18M15 15h3',rf.k===KAS[0],()=>setRf({...rf,k:rf.k===KAS[0]?'':KAS[0]})],['Kegiatan','M3 20L12 4l9 16zM8 20l4-8 4 8',rf.k===KAS[1],()=>setRf({...rf,k:rf.k===KAS[1]?'':KAS[1]})],['Bulan Ini','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',rf.m===kini,()=>setRf({...rf,m:rf.m===kini?'':kini})],['Cari','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',undefined,cari]].map(([l,d,on,f])=>h`<button key=${l} aria-pressed=${on} onClick=${f}><span>${ikon(d)}</span>${l}</button>`)}</div>`;
 const dash=h`<div class="dash grid gap-4">
 ${!lg&&flt}
-<div class="hero"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-sm font-bold">${hk===KAS[0]?'Saldo Kas Utama':'Saldo Kegiatan'}${rf.m?' s.d. '+bln(rf.m):hk===KAS[0]?' (Rutin)':' (semua ruang)'}</span><div class="kanan flex flex-wrap items-center gap-2">${lg&&flt}${u.length?h`<span class=${'pill '+(ui>=uo?'ok':'warn')}>${ui>=uo?'Arus kas positif':'Arus kas minus'}</span>`:null}</div></div>
+<div class="hero"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-sm font-bold">${hk===KAS[0]?'Saldo Kas Utama':'Saldo Kegiatan'}${rf.m?' s.d. '+bln(rf.m):hk===KAS[0]?' (Rutin)':' (semua ruang)'}</span><div class="kanan flex flex-wrap items-center gap-2">${lg&&flt}${lg&&u.length?h`<span class=${'pill '+(ui>=uo?'ok':'warn')}>${ui>=uo?'Arus kas positif':'Arus kas minus'}</span>`:null}</div></div>
 <div class=${'nominal hv '+(hs<0?'go':'')}>${rp(hs)}</div><div class="nominal text-xs mu">Total semua kas ${rp(akhir(sorted.filter(upto)))}</div>
+${!lg&&u.length?h`<span class=${'pill '+(ui>=uo?'ok':'warn')}>${ui>=uo?'Arus kas positif':'Arus kas minus'}</span>`:null}
 <div class="wave mt-3" style=${{color:'#B91C1C'}}><i style=${{width:(ui?Math.min(100,Math.round(uo*100/ui)):0)+'%'}}></i><b></b></div>
 ${lg&&aksi}
 <div class="grid grid-cols-2 gap-2 mt-3">${[['Pemasukan',ui,'in','gi'],['Pengeluaran',uo,'out','ge']].map(([l,v,j,c])=>h`<div key=${l} class="tile"><div class="lbl">${l}</div><div class=${'nominal tv '+c}>${rp(v)}</div><div class="text-xs mu">${u.filter(t=>t.jenis===j).length} transaksi</div></div>`)}</div>${!lg&&aksi}</div>
