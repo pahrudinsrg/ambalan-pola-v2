@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <title>Buku Kas Ambalan POLA</title>
 <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#991C1C">
+<link rel="apple-touch-icon" href="logo-ambalan.jpeg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -2227,6 +2230,15 @@ const S='main .card,main .bt-kartu,main .bt>*,main .ruang,main .bk tbody tr,main
 const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.style.transitionDelay=Math.min(i++,6)*70+'ms';el.dataset.sr='masuk';setTimeout(()=>{delete el.dataset.sr;el.style.transitionDelay=''},1200)})},{threshold:.05});
 const pindai=()=>document.querySelectorAll(S).forEach(el=>{if(sudah.has(el))return;sudah.add(el);if(el.getBoundingClientRect().top>innerHeight){el.dataset.sr='tunggu';io.observe(el)}});
 new MutationObserver(pindai).observe(document.body,{childList:true,subtree:true});pindai()})();
+</script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/ambalan-pola-v2/service-worker.js')
+        .then(reg => console.log('PWA siap digunakan!', reg))
+        .catch(err => console.log('Gagal daftar Service Worker:', err));
+    });
+  }
 </script>
 </body>
 </html>
