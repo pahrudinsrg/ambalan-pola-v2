@@ -1,23 +1,19 @@
-const CACHE_NAME = 'kas-ambalan-pola-v1';
-const ASSETS_TO_CACHE = [
-  '/kas-ambalan-pola/',
-  '/kas-ambalan-pola/index.html',
-  '/kas-ambalan-pola/manifest.json',
-  '/kas-ambalan-pola/icon.png'
-];
+const CACHE_NAME = 'kas-ambalan-pola-v2';
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.map((key) => caches.delete(key)))
+    )
   );
 });
 
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    })
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });
