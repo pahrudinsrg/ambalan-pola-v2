@@ -1,8 +1,8 @@
 {
   "name": "Buku Kas Ambalan POLA",
   "short_name": "Kas POLA",
-  "start_url": "/kas-ambalan-pola/",
-  "scope": "/kas-ambalan-pola/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1e3a8a",

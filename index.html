@@ -2401,7 +2401,7 @@ const pindai=()=>document.querySelectorAll(S).forEach(el=>{if(sudah.has(el))retu
 new MutationObserver(pindai).observe(document.body,{childList:true,subtree:true});pindai()})();
 </script>
 <script>
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/ambalan-pola-v2/sw.js',{scope:'/ambalan-pola-v2/'}).catch(e=>console.warn('Service worker gagal didaftarkan:',e)));
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('Service worker gagal didaftarkan:',e)));
 </script>
 </body>
 </html>
